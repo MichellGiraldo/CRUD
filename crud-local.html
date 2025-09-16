@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Empleados (Modo Local)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gestión de Empleados</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="location.href='register-local.html'">Registrar Empleados</button>
+                <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+        
+        <div class="crud-container">
+            <div class="form-section">
+                <h2>Registrar Nuevo Empleado</h2>
+                <form class="employee-form" id="employeeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Nombre:</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Apellido:</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Teléfono:</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Dirección:</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Registrar Empleado</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn" onclick="cancelEdit()" style="display: none;">Cancelar Edición</button>
+                </form>
+            </div>
+            
+            <div class="list-section">
+                <h2>Lista de Empleados</h2>
+                <div class="employees-list" id="employeesList">
+                    <p class="no-data">No hay empleados registrados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edición -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Empleado</h2>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form class="edit-form" id="editForm">
+                <input type="hidden" id="editId" name="editId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editFirstName">Nombre:</label>
+                        <input type="text" id="editFirstName" name="editFirstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editLastName">Apellido:</label>
+                        <input type="text" id="editLastName" name="editLastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPhone">Teléfono:</label>
+                        <input type="tel" id="editPhone" name="editPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Correo:</label>
+                        <input type="email" id="editEmail" name="editEmail" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editAddress">Dirección:</label>
+                    <textarea id="editAddress" name="editAddress" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Actualizar Empleado</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script-local.js"></script>
+</body>
+</html>
+
+

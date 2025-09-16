@@ -1,0 +1,28 @@
+{
+  "name": "crud-empleados-backend",
+  "version": "1.0.0",
+  "description": "Backend para sistema CRUD de empleados con autenticación",
+  "main": "server-sqlite.js",
+  "scripts": {
+    "start": "node server-sqlite.js",
+    "dev": "nodemon server-sqlite.js",
+    "init-db": "node scripts/init-database-sqlite.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1",
+    "express-validator": "^7.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["crud", "empleados", "sqlite", "express", "api"],
+  "author": "Tu Nombre",
+  "license": "MIT"
+}
+
+
